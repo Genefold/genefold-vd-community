@@ -1140,9 +1140,9 @@ dependencies = [
 
 [[package]]
 name = "genegraph-storage"
-version = "0.72.0"
+version = "0.73.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c6dcc828f7c4e583240990d2ad9e1fc23a76f87559891fe23033afc859f758ea"
+checksum = "8bebd9bbaf8435f3619ddfa658f76e52bc5bac8d33bc2cb930c09e5b6f772587"
 dependencies = [
  "arrow",
  "chrono",
@@ -2472,7 +2472,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix",
  "windows-sys",
