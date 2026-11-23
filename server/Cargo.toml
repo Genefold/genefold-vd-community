@@ -1,0 +1,24 @@
+[package]
+name = "genefold-vd-server"
+version = "0.82.0"
+edition = "2024"
+publish = false
+description = "TCP wire transport for the genefold-vd database server: newline-delimited JSON requests answered by the in-process command loop"
+authors = ["Lorenzo <lorenzo@genefold.ai>"]
+license = "Apache-2.0"
+repository = "https://github.com/Genefold/genefold-vd-community"
+
+[dependencies]
+genefold_vd = { path = ".." }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+sprs = "0.11.5"
+log = "0.4.34"
+env_logger = "0.11.11"
+clap = { version = "4.6.7", features = ["derive"] }
+tokio = { version = "1.53.3", features = ["net", "io-util", "rt-multi-thread", "macros", "sync", "time", "signal"] }
+
+[dev-dependencies]
+genefold_vd = { path = "..", features = ["test-hooks"] }
+tempfile = "3.27.0"
+smartcore = "0.6.15"

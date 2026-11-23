@@ -1,0 +1,26 @@
+#!/bin/bash
+# Pre-commit: formatting + checks (per AGENTS.md)
+# - cargo fmt: format, then re-stage any reformatted files that were staged
+# - cargo clippy --all-targets -- -D warnings: must be clean
+
+set -euo pipefail
+
+staged_rs() {
+    git diff --cached --name-only --diff-filter=ACMR -z -- '*.rs'
+}
+
+echo "==> cargo fmt"
+cargo fmt
+
+# Re-stage staged .rs files that cargo fmt touched
+staged_rs | while IFS= read -r -d '' f; do
+    if [ -f "$f" ] && ! git diff --quiet -- "$f"; then
+        git add -- "$f"
+        echo "    reformatted: $f"
+    fi
+done
+
+echo "==> cargo clippy --all-targets -- -D warnings"
+cargo clippy --all-targets -- -D warnings
+
+echo "pre-commit: OK"

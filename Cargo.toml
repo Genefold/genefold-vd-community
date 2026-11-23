@@ -1,0 +1,65 @@
+[package]
+name = "genefold_vd"
+version = "0.82.0"
+edition = "2024"
+publish = false
+description = "GeneFold-VD Community: an ArrowSpace-powered vector database with native graph analysis"
+authors = ["Lorenzo <lorenzo@genefold.ai>"]
+license = "Apache-2.0"
+repository = "https://github.com/Genefold/genefold-vd-community"
+homepage = "https://www.genefold.ai"
+documentation = "https://github.com/Genefold/genefold-vd-community/blob/main/COMMANDS.md"
+readme = "README.md"
+keywords = ["vector-search", "spectral-analysis", "graph-signal", "similarity-search", "mlops", "aiops"]
+categories = ["algorithms", "science", "database", "graph", "data"]
+exclude = [
+    "target/*",
+    "Cargo.lock",
+    ".git/*",
+    ".github/*",
+    "*.tmp",
+    "docs/*",
+    "benches/*",
+    "examples/*"
+
+]
+
+[dependencies]
+arrowspace = "0.30.0"
+genegraph-storage = "0.72.0"
+smartcore = "0.6.15"
+ordered-float = "5.5.0"
+rayon = "1.12.0"
+sprs = "0.11.5"
+approx = "0.5.1"
+log = "0.4.34"
+env_logger = "0.11.11"
+chrono = "0.4.45"
+
+clap = { version = "4.6.7", features = ["derive"] }
+anyhow = "1.0.104"
+clap-verbosity-flag = "3.0.4"
+
+# features
+uuid = { version = "1.27.0", features = ["v4", "serde"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+sha2 = "0.11.0"
+futures = "0.3.34"
+arrow = { version = "^60.0.0" }
+tokio = { version = "1.53.3", features = ["macros", "rt-multi-thread", "sync", "time", "signal"] }
+
+[dev-dependencies]
+rand = "0.10.2"
+rand_xoshiro = "0.8.1"
+tempfile = "3.27.0"
+rand_distr = "0.6.0"
+parquet = "60.0.0"
+
+[features]
+test-hooks = []
+
+[workspace]
+# `server` = the TCP wire transport subpackage (genefold-vd-server, #57-A).
+members = ["server"]
+resolver = "2"

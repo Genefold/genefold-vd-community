@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: "${{ matrix.platform.os }}-latest"
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          [
+            # Linux is the deployment target and runs full lint. Windows
+            # runs basic checks only (build + tests): lock-dependent tests
+            # are gated `#[cfg(unix)]` (#59), and platform-sensitive clippy
+            # imports are dead there.
+            { os: "windows", target: "x86_64-pc-windows-msvc", full: false },
+            { os: "ubuntu", target: "x86_64-unknown-linux-gnu", full: true },
+          ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Protobuf
+        uses: arduino/setup-protoc@v3
+        with:
+          version: "25.3"
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform.target }}
+
+      - name: Cache cargo build
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.platform.target }}
+
+      - name: Format check
+        run: cargo fmt --all --check
+
+      - name: Build
+        run: cargo build --workspace --target ${{ matrix.platform.target }}
+
+      - name: Tests
+        run: cargo test --workspace --target ${{ matrix.platform.target }}
+
+      - name: Clippy
+        if: matrix.platform.full
+        run: cargo clippy --workspace --all-targets --target ${{ matrix.platform.target }} -- -D warnings
+
+  licenses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install cargo-deny
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny@0.20.2
+
+      - name: Check dependency licenses (permissive / commercial-reuse only)
+        run: cargo deny check licenses
