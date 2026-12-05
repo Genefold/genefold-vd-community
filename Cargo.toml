@@ -27,7 +27,7 @@ exclude = [
 [dependencies]
 arrowspace = "0.30.0"
 genegraph-storage = { version = "0.73.0", default-features = false, features = ["parquet"] }
-smartcore = "0.6.15"
+smartcore = "0.7.0"
 ordered-float = "5.5.0"
 rayon = "1.12.0"
 sprs = "0.11.5"

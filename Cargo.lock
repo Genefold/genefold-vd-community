@@ -378,7 +378,7 @@ dependencies = [
  "rand_distr",
  "rayon",
  "serde",
- "smartcore",
+ "smartcore 0.6.16",
  "sprs",
 ]
 
@@ -911,7 +911,7 @@ dependencies = [
  "log",
  "serde",
  "serde_json",
- "smartcore",
+ "smartcore 0.7.0",
  "sprs",
  "tempfile",
  "tokio",
@@ -941,7 +941,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "smartcore",
+ "smartcore 0.7.0",
  "sprs",
  "tempfile",
  "tokio",
@@ -968,7 +968,7 @@ dependencies = [
  "rayon",
  "serde",
  "serde_json",
- "smartcore",
+ "smartcore 0.6.16",
  "sprs",
  "tokio",
  "url",
@@ -1920,6 +1920,21 @@ checksum = "3fdeed8d6b33ec4ade226c614453e0279adb49e6754a199a718563760f654588"
 dependencies = [
  "approx 0.5.1",
  "cfg-if",
+ "num",
+ "num-traits",
+ "ordered-float",
+ "rand",
+]
+
+[[package]]
+name = "smartcore"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8027848a0450ef3014a0d4a76c94ab7ac70bd3f94cf77ea5bacb437ef4686ba8"
+dependencies = [
+ "approx 0.5.1",
+ "cfg-if",
+ "ndarray",
  "num",
  "num-traits",
  "ordered-float",
