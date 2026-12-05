@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.82.1 (2026-12-05)
+
+- Position GeneFold-VD as a spectral database for long-lived, searchable
+  context. Add a context build, append and query example with research
+  references.
+- Update the lockfile to Parquet 60.2.0, `url` 2.5.9 and non-yanked
+  `pin-project-lite` 0.2.19. Refresh Arrow, log, ordered-float, rand,
+  rand_xoshiro, serde_json, sprs and uuid.
+- Use genegraph-storage 0.73.0 with Parquet enabled and its optional Zarr
+  backend disabled. GeneFold-VD uses Lance and Parquet, not Zarr. This removes
+  the unused Zarr dependency path, including the affected `lru` crate.
+- Return a typed unsupported-format error for unsupported vector input files.
+- Keep the known unmaintained Chrono advisory visible. It remains in the
+  Arrow dependency chain and has no safe compatible upgrade on this line.
+- Keep the library and TCP server package versions aligned.
+
 ## 0.82.0 (2026-11-19)
 
 - Resolve six vulnerability/unsoundness advisories with compatible updates:

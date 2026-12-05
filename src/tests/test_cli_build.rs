@@ -405,8 +405,7 @@ async fn test_cmd_build_deterministic() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[should_panic(expected = "Unsupported file format")]
-async fn test_load_unsupported_format() {
+async fn test_load_unsupported_format_returns_typed_error() {
     crate::tests::init();
     let tmp = tmp_dir("test_load_unsupported_format");
     let storage = LanceStorage::new(
@@ -418,7 +417,11 @@ async fn test_load_unsupported_format() {
     let csv_path = tmp.path().join("test.csv");
     fs::write(&csv_path, "1,2,3\n4,5,6\n").unwrap();
 
-    let _ = storage.load_dense_from_file(&csv_path).await.unwrap();
+    let error = storage.load_dense_from_file(&csv_path).await.unwrap_err();
+    assert!(matches!(
+        error,
+        crate::persistence::StorageError::UnsupportedFormat(_)
+    ));
 }
 
 #[tokio::test(flavor = "multi_thread")]
