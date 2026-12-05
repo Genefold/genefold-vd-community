@@ -1,6 +1,6 @@
 [package]
 name = "genefold-vd-server"
-version = "0.82.0"
+version = "0.82.1"
 edition = "2024"
 publish = false
 description = "TCP wire transport for the genefold-vd database server: newline-delimited JSON requests answered by the in-process command loop"
