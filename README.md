@@ -1,9 +1,17 @@
 # GeneFold-VD Community
 
-An Apache-2.0 vector database powered by ArrowSpace. Builds a
-signal graph from an eigen-decomposed vector dataset, persists the
-`rawinput`/`adjacency`/`laplacian`/`lambdas` artifacts to a Lance-backed
-collection, and answers λτ indexed queries.
+GeneFold-VD aims to be the best database for long-lived, searchable context
+built from embeddings. It is an open-source spectral vector database that
+builds signal graphs from embedding vectors and answers λτ-indexed similarity
+queries. This allow flexible reuse for applications to retrieve relevant records
+instead of resending full context histories. It stores vectors, graph artifacts
+and eigenvalues in Lance-backed collections. Its CLI supports ingestion, transactional updates,
+removal, compaction and verification; an optional read-only TCP server
+exposes query and graph data.
+
+This is the Community version and has the best performance possible for a feature-space
+spectral database using a dual-space approach. The commercial version leverages
+an emebedding kernel for enhanced performance (~300 millisec cap for concurrent reads/writes).
 
 ## Build
 
@@ -15,21 +23,52 @@ cargo build --locked --release --workspace
 
 The CLI and TCP server are written to `target/release/`.
 
-## Compute your spectral index once
+## Example: searchable context
 
-Select the `manual` recomputation strategy when building a collection to
-reuse its spectral graph as you append compatible vectors:
+Keep decisions, task notes and other useful history as searchable records.
+Generate an embedding for each record with your chosen model. Build a spectral
+index and append new records as the history grows:
 
 ```sh
-genefold_vd build --data-path <input.parquet> --out-dir <db-dir> \
-  --name <name> --clustering-seed 3407 --recompute-strategy manual
-genefold_vd append --db <db-dir> --data-path <new.parquet>
+genefold_vd build --data-path context.parquet --out-dir ./context-db \
+  --name project-context --clustering-seed 3407 --recompute-strategy manual
+genefold_vd append --db ./context-db --data-path new-records.parquet
+genefold_vd query --db ./context-db --query-vec "[...]" --tau 0.7
 ```
 
-New rows receive spectral scores against the existing graph. Appends still
-write a new storage generation. Without `manual`, the default strategy
-recomputes after 10% growth. Explicit `append --recompute` and physical
-compaction rebuild the spectrum. See [COMMANDS.md](COMMANDS.md).
+Use the query result indices to fetch the matching source records, then add
+only the relevant records to the model prompt. Keep the row-to-record mapping
+in your application and update it if you compact the database, because
+compaction renumbers live rows.
+
+Retrieving a smaller set of records can reduce prompt tokens and model cost
+compared with resending a full history. Measure retrieval quality and token
+use on your data. GeneFold-VD provides vector storage and spectral search;
+your application handles embedding, source-record lookup and prompt assembly.
+
+## Research basis
+
+The [Spectral Indexing preprint](https://arxiv.org/abs/2606.21535) reports
+improved Head-Tail coherence and semantic alignment over purely geometric
+retrieval in its benchmark and industrial evaluations. The [Graph Wiring
+preprint](https://zenodo.org/records/23686688) gives a theoretical separation
+result and a controlled experiment where feature-space structure improves
+Top-1 accuracy under a specified relevance model. The [Cosine Is Not Semantics
+draft](https://zenodo.org/records/23311459) describes spectral-kernel
+properties and an implementation contract.
+
+Work on short model contexts and searchable records also motivates this use
+case: [You don't need long context](https://arxiv.org/abs/2611.05306) and
+[You Don't Need Long Context, You Need the Record](https://arxiv.org/abs/2611.39334).
+Together, these papers provide a research basis for spectral retrieval and
+searchable context. Their results apply to the settings they tested. Measure
+retrieval quality and model cost on your corpus.
+
+With the `manual` recomputation strategy, new rows receive spectral scores
+against the existing graph. Appends still write a new storage generation.
+Without `manual`, the default strategy recomputes after 10% growth. Explicit
+`append --recompute` and physical compaction rebuild the spectrum. See
+[COMMANDS.md](COMMANDS.md).
 
 ## Platform support
 
