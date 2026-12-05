@@ -1,4 +1,8 @@
-# GeneFold-VD Community
+# Genefold-vd Community
+
+> Context Database. Vector database with native spectral support
+
+## Self-hosted Context Retrieval
 
 GeneFold-VD aims to be the best database for long-lived, searchable context
 built from embeddings. It is an open-source spectral vector database that
@@ -11,7 +15,7 @@ exposes query and graph data.
 
 This is the Community version and has the best performance possible for a feature-space
 spectral database using a dual-space approach. The commercial version leverages
-an emebedding kernel for enhanced performance (~300 millisec cap for concurrent reads/writes).
+an embedding kernel for enhanced performance (~300 millisec cap for concurrent reads/writes).
 
 ## Build
 
