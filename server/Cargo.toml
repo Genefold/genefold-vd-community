@@ -1,6 +1,6 @@
 [package]
 name = "genefold-vd-server"
-version = "0.82.1"
+version = "0.82.2"
 edition = "2024"
 publish = false
 description = "TCP wire transport for the genefold-vd database server: newline-delimited JSON requests answered by the in-process command loop"
@@ -21,4 +21,4 @@ tokio = { version = "1.53.3", features = ["net", "io-util", "rt-multi-thread", "
 [dev-dependencies]
 genefold_vd = { path = "..", features = ["test-hooks"] }
 tempfile = "3.27.0"
-smartcore = "0.6.15"
+smartcore = "0.8"

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.82.2 (2026-12-09)
+
+- Upgrade genegraph-storage to 0.73.2.
+- Upgrade ArrowSpace to 0.31.
+- Upgrade SmartCore to 0.8.
+- Keep the library and TCP server package versions aligned.
+
 ## 0.82.1 (2026-12-05)
 
 - Position GeneFold-VD as a spectral database for long-lived, searchable
