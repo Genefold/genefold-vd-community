@@ -374,9 +374,9 @@ dependencies = [
 
 [[package]]
 name = "arrowspace"
-version = "0.30.0"
+version = "0.31.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b72a92393068d78aa6be826255715d0c3d4e951914233abe3e08b525219d037"
+checksum = "b0a22914a850b4a22803106622dc92055e04521902eaa8d73f81d73b44d622ee"
 dependencies = [
  "approx 0.5.1",
  "env_logger",
@@ -735,9 +735,9 @@ dependencies = [
 
 [[package]]
 name = "fastlanes"
-version = "0.7.2"
+version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0fcb34a73abd2872401096bf65d13e8d26e0c9ca6166d5e2b11a314ba017cdef"
+checksum = "c966d9bb8e3cd79271b9700a056b645eb6aff63d2ae9a52b3f816edaa5288629"
 dependencies = [
  "const_for",
  "num-traits",
@@ -875,7 +875,7 @@ dependencies = [
 
 [[package]]
 name = "genefold-vd-server"
-version = "0.82.1"
+version = "0.82.2"
 dependencies = [
  "clap",
  "env_logger",
@@ -891,7 +891,7 @@ dependencies = [
 
 [[package]]
 name = "genefold_vd"
-version = "0.82.1"
+version = "0.82.2"
 dependencies = [
  "anyhow",
  "approx 0.7.0",
@@ -922,9 +922,9 @@ dependencies = [
 
 [[package]]
 name = "genegraph-storage"
-version = "0.73.0"
+version = "0.73.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8bebd9bbaf8435f3619ddfa658f76e52bc5bac8d33bc2cb930c09e5b6f772587"
+checksum = "14e1579be9a5f29c3685f19e8630fa5c3e50d1c9261a0693b1ce63c2501adf66"
 dependencies = [
  "arrow",
  "chrono",
@@ -1891,12 +1891,13 @@ checksum = "b9be42f50aa861c555654aa3a37f52f4b1074bacf4e48fe0ef7fa584e80f1f0f"
 
 [[package]]
 name = "smartcore"
-version = "0.6.16"
+version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3fdeed8d6b33ec4ade226c614453e0279adb49e6754a199a718563760f654588"
+checksum = "a2196cf491d76f21d4d1ffa24ea5c26b11c573dd2653609f8b066f6d7b06708a"
 dependencies = [
  "approx 0.5.1",
  "cfg-if",
+ "ndarray",
  "num",
  "num-traits",
  "ordered-float",

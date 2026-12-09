@@ -1,6 +1,6 @@
 [package]
 name = "genefold_vd"
-version = "0.82.1"
+version = "0.82.2"
 edition = "2024"
 publish = false
 description = "GeneFold-VD Community: an ArrowSpace-powered vector database with native graph analysis"
@@ -25,9 +25,9 @@ exclude = [
 ]
 
 [dependencies]
-arrowspace = "0.30.0"
-genegraph-storage = { version = "0.73.0", default-features = false, features = ["parquet"] }
-smartcore = "0.6.15"
+arrowspace = "0.31"
+genegraph-storage = { version = "0.73.2", default-features = false, features = ["parquet"] }
+smartcore = "0.8"
 ordered-float = "5.5.0"
 rayon = "1.12.0"
 sprs = "0.11.5"
