@@ -1,6 +1,6 @@
 # Genefold-vd Community
 
-> Context Database. Vector database with native spectral support
+> Context Database. Better semantics. Vector database with native spectral support
 
 ## Self-hosted Context Retrieval
 
