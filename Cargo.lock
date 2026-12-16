@@ -127,15 +127,6 @@ dependencies = [
 
 [[package]]
 name = "approx"
-version = "0.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cab112f0a86d568ea0e627cc1d6be74a1e9cd55214684db5561995f6dad897c6"
-dependencies = [
- "num-traits",
-]
-
-[[package]]
-name = "approx"
 version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b26ef1abb587d09002f7f3167b3fffc877cbcbb4639fb6c1a701579b4510757a"
@@ -374,11 +365,11 @@ dependencies = [
 
 [[package]]
 name = "arrowspace"
-version = "0.31.0"
+version = "0.33.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b0a22914a850b4a22803106622dc92055e04521902eaa8d73f81d73b44d622ee"
+checksum = "d57450109b128f18f8d0a5a5674ad69f3b76214dbe89c6953026e6d9794409d7"
 dependencies = [
- "approx 0.5.1",
+ "approx 0.7.0",
  "env_logger",
  "log",
  "ordered-float",
@@ -875,7 +866,7 @@ dependencies = [
 
 [[package]]
 name = "genefold-vd-server"
-version = "0.82.3"
+version = "0.82.4"
 dependencies = [
  "clap",
  "env_logger",
@@ -891,7 +882,7 @@ dependencies = [
 
 [[package]]
 name = "genefold_vd"
-version = "0.82.3"
+version = "0.82.4"
 dependencies = [
  "anyhow",
  "approx 0.7.0",
@@ -922,9 +913,9 @@ dependencies = [
 
 [[package]]
 name = "genegraph-storage"
-version = "0.73.2"
+version = "0.73.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "14e1579be9a5f29c3685f19e8630fa5c3e50d1c9261a0693b1ce63c2501adf66"
+checksum = "671ccfec633e1cbfc4505874b3cb33a9b47f6e67dc11c62c410377ffb5cedfa9"
 dependencies = [
  "arrow",
  "chrono",
@@ -1891,11 +1882,11 @@ checksum = "b9be42f50aa861c555654aa3a37f52f4b1074bacf4e48fe0ef7fa584e80f1f0f"
 
 [[package]]
 name = "smartcore"
-version = "0.8.0"
+version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a2196cf491d76f21d4d1ffa24ea5c26b11c573dd2653609f8b066f6d7b06708a"
+checksum = "682cf79cccd25f7c210f472181b171e0332e145e59ea739650b318a242de140b"
 dependencies = [
- "approx 0.5.1",
+ "approx 0.7.0",
  "cfg-if",
  "ndarray",
  "num",
