@@ -1,6 +1,6 @@
 [package]
 name = "genefold_vd"
-version = "0.82.2"
+version = "0.82.3"
 edition = "2024"
 publish = false
 description = "GeneFold-VD Community: an ArrowSpace-powered vector database with native graph analysis"

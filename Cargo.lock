@@ -875,7 +875,7 @@ dependencies = [
 
 [[package]]
 name = "genefold-vd-server"
-version = "0.82.2"
+version = "0.82.3"
 dependencies = [
  "clap",
  "env_logger",
@@ -891,7 +891,7 @@ dependencies = [
 
 [[package]]
 name = "genefold_vd"
-version = "0.82.2"
+version = "0.82.3"
 dependencies = [
  "anyhow",
  "approx 0.7.0",
