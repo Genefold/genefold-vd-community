@@ -515,7 +515,7 @@ The protocol is complemented by these tests, which must stay green:
 
 ## Storage
 
-- Dependency baseline: ArrowSpace `0.30.0`, genegraph-storage `0.72.0`,
+- Dependency baseline: ArrowSpace `0.33.0`, genegraph-storage `0.73.3`,
   Arrow/Parquet `60`. Keep Arrow and Parquet on the same major version as
   genegraph-storage because Arrow types cross the storage API boundary.
   Storage `arrow-ipc` remains disabled unless a separate change enables it.

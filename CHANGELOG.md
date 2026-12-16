@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.82.4 (2026-12-16)
+
+- Upgrade ArrowSpace to 0.33.0 and genegraph-storage to 0.73.3.
+  Use SmartCore 0.9 for shared matrix types.
+- Bump the library and TCP server to 0.82.4. Windows is not supported.
+
 ## 0.82.3 (2026-12-16)
 
 - Update locked dependencies: chrono to 0.4.46, serde to 1.0.230,
