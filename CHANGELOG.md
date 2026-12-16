@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.82.3 (2026-12-16)
+
+- Update locked dependencies: chrono to 0.4.46, serde to 1.0.230,
+  serde_json to 1.0.157 and env_logger to 0.11.13.
+
 ## 0.82.2 (2026-12-09)
 
 - Upgrade genegraph-storage to 0.73.2.
